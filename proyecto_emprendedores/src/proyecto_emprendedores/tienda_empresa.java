@@ -34,6 +34,9 @@ public class tienda_empresa extends JFrame {
 	/**
 	 * Create the frame.
 	 */
+	//YA ME CONECTÉ JEJ
+	
+	
 	public tienda_empresa() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 361, 640);
@@ -52,9 +55,9 @@ public class tienda_empresa extends JFrame {
 		lblNomEmp.setBounds(51, 127, 115, 21);
 		contentPane.add(lblNomEmp);
 		
-		JButton btnProd = new JButton("Producto");
-		btnProd.setBounds(33, 188, 104, 94);
-		contentPane.add(btnProd);
+		JButton btnProd1 = new JButton("Producto");
+		btnProd1.setBounds(33, 188, 104, 94);
+		contentPane.add(btnProd1);
 		
 		JButton btnProd2 = new JButton("Producto 2");
 		btnProd2.setBounds(33, 320, 104, 94);
@@ -112,7 +115,7 @@ public class tienda_empresa extends JFrame {
 		JButton btnAtras = new JButton("Atrás");
 		btnAtras.setBounds(20, 15, 84, 20);
 		contentPane.add(btnAtras);
-
+// A CHAMBEAR
 	}
 
 }
