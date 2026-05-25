@@ -9,6 +9,8 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import java.awt.Font;
 import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class inicio_sesion extends JFrame {
 
@@ -79,6 +81,19 @@ public class inicio_sesion extends JFrame {
 		contentPane.add(btnOlvidarContraseña);
 		
 		JButton btnInicioSesion = new JButton("Iniciar sesión");
+		btnInicioSesion.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				int matricu = Integer.parseInt(textField_Matricula.getText());
+				String contrase= textField_Contraseña.getText();
+				conecta.iniciarSesion(matricu, contrase);
+					
+					
+				
+				
+				
+			}
+		});
 		btnInicioSesion.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		btnInicioSesion.setBounds(87, 260, 186, 23);
 		contentPane.add(btnInicioSesion);

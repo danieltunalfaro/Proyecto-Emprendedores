@@ -20,8 +20,6 @@ public class registro extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JTextField txtNombre;
-	private JTextField txtApellido;
 	private JTextField txtCorreoElectrnico;
 	private JTextField txtMatricula;
 	private JTextField txtContrasea;
@@ -56,38 +54,9 @@ public class registro extends JFrame {
 		contentPane.setLayout(null);
 		
 		JLabel lbltitulo = new JLabel("Regístrate");
-		lbltitulo.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lbltitulo.setBounds(133, 31, 79, 22);
+		lbltitulo.setFont(new Font("Segoe UI", Font.BOLD, 18));
+		lbltitulo.setBounds(123, 31, 108, 22);
 		contentPane.add(lbltitulo);
-				
-		txtNombre = new JTextField();
-		txtNombre.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				 if (txtNombre.getText().equals("Nombre")) {
-			            txtNombre.setText("");
-			        }
-			}
-		});
-		
-		txtNombre.setText("Nombre");
-		txtNombre.setColumns(10);
-		txtNombre.setBounds(73, 81, 202, 18);
-		contentPane.add(txtNombre);
-		
-		txtApellido = new JTextField();
-		txtApellido.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				 if (txtApellido.getText().equals("Apellido")) {
-			            txtApellido.setText("");
-			        }
-			}
-		});
-		txtApellido.setText("Apellido");
-		txtApellido.setColumns(10);
-		txtApellido.setBounds(73, 118, 202, 18);
-		contentPane.add(txtApellido);
 		
 		txtCorreoElectrnico = new JTextField();
 		txtCorreoElectrnico.addMouseListener(new MouseAdapter() {
@@ -100,7 +69,7 @@ public class registro extends JFrame {
 		});
 		txtCorreoElectrnico.setText("Correo electrónico");
 		txtCorreoElectrnico.setColumns(10);
-		txtCorreoElectrnico.setBounds(73, 159, 202, 18);
+		txtCorreoElectrnico.setBounds(73, 126, 202, 18);
 		contentPane.add(txtCorreoElectrnico);
 		
 		txtMatricula = new JTextField();
@@ -114,7 +83,7 @@ public class registro extends JFrame {
 		});
 		txtMatricula.setText("Matrícula");
 		txtMatricula.setColumns(10);
-		txtMatricula.setBounds(73, 198, 202, 18);
+		txtMatricula.setBounds(73, 64, 202, 18);
 		contentPane.add(txtMatricula);
 		
 		txtContrasea = new JTextField();
@@ -128,7 +97,7 @@ public class registro extends JFrame {
 		});
 		txtContrasea.setText("Contraseña");
 		txtContrasea.setColumns(10);
-		txtContrasea.setBounds(73, 239, 202, 18);
+		txtContrasea.setBounds(73, 180, 202, 18);
 		contentPane.add(txtContrasea);
 		
 		txtConfirmarContrasea = new JTextField();
@@ -142,25 +111,27 @@ public class registro extends JFrame {
 		});
 		txtConfirmarContrasea.setText("Confirmar contraseña");
 		txtConfirmarContrasea.setColumns(10);
-		txtConfirmarContrasea.setBounds(73, 282, 202, 18);
+		txtConfirmarContrasea.setBounds(73, 234, 202, 18);
 		contentPane.add(txtConfirmarContrasea);
 		
 		btnRegistro = new JButton("Registrate");
 		btnRegistro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String nombre = txtNombre.getText();
-				String apellido = txtApellido.getText();
+				
 				String correo = txtCorreoElectrnico.getText();
 				String matricula = txtMatricula.getText();
 				String prueba = txtContrasea.getText();
 				String prueba2 = txtConfirmarContrasea.getText();
+				
+				
 				if (prueba.equals(prueba2)) {
 					String contraseña = prueba;
+					conecta.registroUsuarios(matricula,prueba2,correo);	
 				}
 				else {
 					JOptionPane.showMessageDialog(null, "Las contraseñas no coinciden");
 				}
-					
+				
 			}
 		});
 		btnRegistro.setFont(new Font("Tahoma", Font.PLAIN, 12));
